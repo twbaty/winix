@@ -3209,6 +3209,46 @@ with tempfile.TemporaryDirectory() as d:
     check('wunzip stdin pipe exits 0', r9.returncode == 0)
     check('wunzip stdin pipe correct output', b'Hello, wzip!' in r9.stdout)
 
+# ── file ──────────────────────────────────────────────────────────────────────
+
+section('file')
+
+with TempDir() as d:
+    png = os.path.join(d, 'real.png')
+    with open(png, 'wb') as fh:
+        fh.write(b'\x89PNG\r\n\x1a\n' + b'\x00' * 16)
+    out, _, code = run('file', png)
+    expect_exit('file png exits 0', code)
+    expect_contains('file identifies PNG', out, 'PNG image data')
+
+    # content wins over a lying extension: HTML saved as .png
+    fake = os.path.join(d, 'distro.png')
+    with open(fake, 'w') as fh:
+        fh.write('<!DOCTYPE html>\n<html><head><script>boot()</script></head></html>')
+    out, _, _ = run('file', fake)
+    expect_contains('file reads content not extension (HTML as .png)', out, 'HTML document text')
+
+    out, _, _ = run('file', '-b', fake)
+    expect_eq('file -b omits the name prefix', out, 'HTML document text\n')
+
+    out, _, _ = run('file', '-i', fake)
+    expect_contains('file -i gives a MIME type', out, 'text/html')
+
+    txt = os.path.join(d, 'notes.txt')
+    with open(txt, 'w') as fh:
+        fh.write('just some words\n')
+    out, _, _ = run('file', txt)
+    expect_contains('file identifies ASCII text', out, 'ASCII text')
+
+    empty = os.path.join(d, 'empty.bin')
+    open(empty, 'w').close()
+    out, _, _ = run('file', empty)
+    expect_contains('file reports an empty file', out, 'empty')
+
+    _, _, code = run('file', os.path.join(d, 'nope.xyz'))
+    expect_exit('file on a missing operand exits nonzero', code, 1)
+
+
 # ── Summary ───────────────────────────────────────────────────────────────────
 
 total = _passed + _failed
