@@ -211,6 +211,7 @@ add_executable(strings  src/coreutils/strings.c)
 add_executable(xxd      src/coreutils/xxd.c)
 add_executable(od       src/coreutils/od.c)
 add_executable(split    src/coreutils/split.c)
+add_executable(file     src/coreutils/file.c)
 
 add_executable(expr     src/coreutils/expr.c)
 add_executable(nproc    src/coreutils/nproc.c)
@@ -295,7 +296,7 @@ install(TARGETS
     md5sum sha256sum hexdump
     mktemp realpath cmp fold expand unexpand
     column time watch bc awk wlint wsim apropos
-    strings xxd od split
+    strings xxd od split file
     expr nproc truncate numfmt readlink cksum factor
     sha1sum sha512sum sha224sum sha384sum
     join tsort tty logname printenv fmt

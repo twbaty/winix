@@ -1,0 +1,52 @@
+NAME
+    file - determine file type from its contents
+
+SYNOPSIS
+    file [-b] [-i|--mime] [FILE]...
+
+DESCRIPTION
+    Read each FILE and print a short description of what it contains.
+    Identification is by content, not by file name or extension, so a
+    file is reported by what it actually is even when its name is
+    misleading (for example an HTML page saved with a .png extension).
+
+    Each FILE is tested in order: known magic-byte signatures first, then
+    an HTML / XML / shebang-script check, then a text-versus-data
+    heuristic. Recognized types include PNG, JPEG, GIF, BMP, PDF, ZIP,
+    gzip, bzip2, xz, zstd, 7z, RAR, ELF and PE executables, Ogg, FLAC,
+    MP3, MP4, SQLite databases, HTML, XML and plain text.
+
+OPTIONS
+    -b
+        Brief mode. Print only the description, without the
+        "FILE:" prefix.
+
+    -i, --mime
+        Print a MIME type (for example "text/html" or "image/png")
+        instead of the prose description.
+
+    --version
+        Print version information and exit.
+
+    --help
+        Print a usage summary and exit.
+
+EXIT STATUS
+    0   every FILE was described.
+    >0  one or more FILEs could not be opened.
+
+EXAMPLES
+    file report.pdf
+        report.pdf: PDF document
+
+    file distro.png
+        distro.png: HTML document text
+        (a browser-bootable "Linux in a page" renamed to .png)
+
+    file -i photo.dat
+        photo.dat: image/jpeg
+
+NOTES
+    The signature set covers common formats; it is not the full magic
+    database of a Unix file(1). POSIX compatibility is a goal, not a
+    guarantee.
